@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data: blob:; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' wss://*.trycloudflare.com; media-src 'self' blob: data:">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="눈 덮인 서리문 요새에서 자원을 모으고 밤의 습격을 막아 30일 동안 살아남으세요. PC 브라우저에서 바로 플레이할 수 있습니다.">
+  <meta property="og:title" content="설야 · 서리문 요새">
+  <meta property="og:description" content="낮에는 장작을 모으고 밤에는 거점을 지키세요. 30일의 겨울 생존 게임을 브라우저에서 시작하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sh1njaein.github.io/winter-alive-play/">
+  <meta property="og:image" content="https://sh1njaein.github.io/winter-alive-play/assets/title-5f5732eb63097f7ef6c3.jpg">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101d25">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20fill='%23101d25'%20d='M0%200h32v32H0z'/%3E%3Cpath%20fill='%2387382a'%20stroke='%23e9c994'%20stroke-width='1.6'%20d='M16%201L28%2016%2016%2031%204%2016Z'/%3E%3Cpath%20stroke='%23fff0cf'%20stroke-width='2'%20d='M16%207v18m-7-13%2014%208M9%2020l14-8'/%3E%3C/svg%3E">
+  <title>설야 · 서리문 요새 v0.19.0</title>
+  <link rel="stylesheet" href="../assets/frost-9bab50dac1c2a2197fd9.css">
+<!--
+Frostbound 0.19.0
+Third-party notices
+
+WeedsJS 0.24.1
+https://github.com/maxliebscher/WeedsJS
+Source commit 57807cb2974ddbe8e5281c88e56713352e596be2
+The offline asset build uses WeedsJS plant data for winter vegetation,
+and adapts its ribbon geometry for winter coats on the game's animals.
+The authoring tools run locally. The standalone game needs no network
+connection to retrieve this art.
+
+MIT License
+
+Copyright (c) 2026 maxliebscher
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+three.js 0.187.0
+https://github.com/mrdoob/three.js
+Dependency used for offline asset generation.
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+</head>
+<body aria-busy="true">
+  <img id="surfaceDetail" alt="" hidden src="../assets/surface-48419c56475798e91f67.jpg" decoding="async">
+  <section id="front" aria-label="게임 시작 화면">
+    <img id="landscape" alt="" src="../assets/title-5f5732eb63097f7ef6c3.jpg" fetchpriority="high">
+    <div class="flurry" aria-hidden="true"></div>
+    <div id="landing">
+      <div class="wordmark">
+        <svg class="sigil" viewBox="0 0 320 60" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <g id="wing"><path d="M5 25h118l16 14M36 30h82l9 9h-19l-4-4H66m-42-16h93l6-5h13l12 11"/><path d="m5 25 12-3v6Zm122-6 6-2 7 8-4 2Z" fill="currentColor"/></g>
+          <use href="#wing" transform="translate(320,0) scale(-1,1)"/>
+          <path d="m160 3 21 24-21 29-21-29Z" fill="#151f26" stroke-width="1.8"/>
+          <path d="m160 11 13 16-13 19-13-19Z" fill="#285557"/>
+          <path d="M160 13v31m-11-23 22 13m-22 0 22-13m-17-2 6 5 6-5m-12 18 6-6 6 6" stroke="#ffe7b6" stroke-width="1.8"/>
+        </svg>
+        <div class="roman">FROSTBOUND</div>
+        <h1>설야</h1>
+        <div class="subtitle"><span>서리문 요새</span></div>
+      </div>
+      <div class="pickMode" id="boot">
+        <div class="loadHead"><span role="status" id="loadLabel">설원 불러오는 중</span><span id="loadNumber" aria-hidden="true">0%</span></div>
+        <progress id="loadProgress" aria-labelledby="loadLabel" max="100" value="0"></progress>
+        <div id="loadHelp">처음 열 때 약 65 MB를 내려받습니다.</div>
+        <button class="forged" id="retry" hidden>다시 시도</button>
+        <noscript>게임을 시작하려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+      </div>
+      <div class="pickMode" id="gameMenu" hidden>
+        <button class="forged ruby" id="loadSolo" hidden>이어하기</button>
+        <button class="forged ruby" id="playSolo">싱글플레이</button>
+        <button class="forged" id="multiplayer">온라인 협동</button>
+        <button class="frontGuide" id="olderSolo" hidden></button>
+        <button class="frontGuide" id="frontHelp"><i data-icon="book"></i>생존 안내</button>
+      </div>
+    </div>
+    <div class="release">FROSTBOUND <span>◆</span> v0.19.0</div>
+    <div id="lobby" hidden>
+      <div class="hall">
+        <div class="hallCap"><span>서리문 요새</span><span id="hallStatus">온라인 · 협동</span></div>
+        <h2>온라인 협동</h2>
+        <div id="offlineRoom" hidden>
+          <p>이 웹 버전은 싱글플레이용입니다. 최대 4명이 함께하려면 방장이 Windows용 게임 폴더에서 <strong>Frostbound.exe</strong>를 실행하면 대기실이 열립니다.</p>
+          <p>같은 네트워크에 연결한 뒤 방장의 초대 주소를 브라우저에서 열고 멀티플레이를 선택하세요.</p>
+        </div>
+        <div id="liveRoom">
+          <div class="rosterHeading">생존자 <b id="roomCount">0 / 4</b><span id="roomState"></span></div>
+          <ol id="members" aria-label="참가자"></ol>
+          <form id="joinForm" autocomplete="off">
+            <label for="playerName">생존자 이름</label>
+            <input id="playerName" maxlength="18" placeholder="생존자" spellcheck="false">
+          </form>
+          <div id="invites" hidden>
+            <label for="invite">친구 초대 링크</label>
+            <div class="share"><input id="invite" readonly><button id="copyInvite">주소 복사</button></div>
+          </div>
+          <section id="partySaves" hidden aria-label="협동 이어하기">
+            <p>저장한 인원 이상이 준비하면 이어갈 수 있습니다. 장비와 숙련도는 입장 순서대로 복구됩니다.</p>
+            <button type="button" id="resumeManual" hidden></button>
+            <button type="button" id="resumeDawn" hidden></button>
+          </section>
+          <div class="roomHint" id="roomHint" role="status"></div>
+          <div id="roomError" role="alert" hidden></div>
+        </div>
+        <div class="roomFoot">
+          <button class="forged" id="leaveRoom">뒤로</button>
+          <button class="forged ruby" form="joinForm" id="joinBtn" disabled>대기실 입장</button>
+          <button class="forged ruby" id="readyBtn" hidden>준비 완료</button>
+          <button class="forged ruby" id="startBtn" hidden>게임 시작</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <header class="masthead">
+    <div class="brand">
+      <svg viewBox="0 0 54 64" aria-hidden="true"><path fill="#6a2226" stroke="#bd915a" stroke-width="1.4" d="M6 1h42v44L27 62 6 45Z"/><path fill="none" stroke="#c39963" d="M10 1v42l17 14 17-14V1M4 8h46M4 12h46"/><path d="M27 16 44 43H33l-6-9-6 9H10Z" fill="#162e36" stroke="#e4bd7e" stroke-width="1.5"/><path d="m17 34 6-4 4 4 5-5 7 10M27 19v8M24 23h6" fill="none" stroke="currentColor" stroke-width="1.55"/><path fill="#78ebe0" d="m27 42 3 4-3 4-3-4z"/></svg>
+      <div><h1>설야</h1><span>FROSTBOUND</span></div>
+      <button type="button" id="torchButton" aria-keyshortcuts="T" aria-label="작업대에서 횃불 제작" title="T · 작업대에서 횃불 제작">
+        <i data-icon="torch"></i><strong id="torchState">횃불 없음</strong><kbd>T</kbd>
+      </button>
+    </div>
+    <section class="calendar" id="journalButton" role="button" tabindex="0" aria-keyshortcuts="J" title="J · 생존 일지 열기" aria-label="생존 일지, 날짜와 날씨">
+      <div class="time-medal"><kbd>J</kbd><i id="phaseIcon" data-icon="sun"></i></div>
+      <div class="time-row"><strong id="phaseText">1일차 낮</strong><b id="phaseTime">4:00</b><em id="climate">맑음</em><em id="waveText" title="남은 야수 / 이번 밤의 전체 야수"></em></div>
+      <div class="track" id="dayTrack"><span></span></div>
+    </section>
+    <nav aria-label="게임 메뉴">
+      <button class="icon-button" id="guideButton" title="생존 안내" aria-label="생존 안내"><i data-icon="book"></i></button>
+      <button class="icon-button" id="soundButton" title="효과음 켜기" aria-label="효과음 켜기" aria-pressed="false"><i data-icon="mute"></i></button>
+      <button class="coop-button" id="coopButton" aria-label="게임 메뉴"><i data-icon="menu"></i><span>메뉴</span></button>
+    </nav>
+  </header>
+  <main id="stage">
+    <canvas id="world" aria-label="겨울 숲 생존 게임. 우클릭 / WASD 이동, Shift를 누르는 동안 걷기, E 채집, 작업대에서 제작, T 횃불, 건물 클릭으로 강화" tabindex="0"></canvas>
+    <div class="corner-shade"></div>
+    <aside id="facilityPanel" hidden aria-labelledby="facilityName" class="bezel">
+      <div class="facility-head">
+        <i id="facilityArt" aria-hidden="true"></i>
+        <div><div id="facilityTier"></div><h2 id="facilityName"></h2></div>
+        <button type="button" id="facilityClose" aria-label="강화 창 닫기" title="닫기 · Esc"><i data-icon="close"></i></button>
+      </div>
+      <div class="facility-body">
+        <div id="facilityCondition"></div>
+        <div class="facility-meter"><span id="facilityMeter"></span></div>
+        <div id="facilityStats"></div>
+        <p id="facilityNotes"></p>
+        <div id="facilitySupplies">
+          <div class="facility-caption"><strong>강화 재료</strong><small id="facilityTotal"></small><span>보유 / 필요</span></div>
+          <div id="facilityCosts"></div>
+        </div>
+      </div>
+      <div class="facility-footer">
+        <div id="facilityReason" role="status"></div>
+        <button type="button" id="facilityJoin" hidden></button>
+        <button type="button" id="restBed" hidden></button>
+        <button type="button" id="benchOpen" hidden>제작하기</button>
+        <button type="button" id="facilityUpgrade"></button>
+      </div>
+    </aside>
+
+    <div id="toast" role="status"></div>
+    <div class="guidance">
+      <button type="button" id="resultButton" hidden>생존 결과 · 다시 시작</button>
+      <div id="buildWork" hidden>
+        <div class="work-copy"><b id="workName"></b><span id="workRate"></span>
+          <div class="work-track"><span id="workDone"></span></div>
+        </div>
+        <button id="stopBuild" type="button" aria-keyshortcuts="X" title="작업 중단 · 현장을 클릭해 이어 짓기"><kbd>X</kbd>작업 중단</button>
+      </div>
+      <div class="site-hint" id="siteHint"></div>
+      <div class="context-hint" id="contextHint" aria-live="polite"></div>
+    </div>
+    <div class="touchpad" aria-label="방향 이동">
+      <button data-dir="up" aria-label="위로 이동">↑</button><button data-dir="left" aria-label="왼쪽 이동">←</button><button data-dir="down" aria-label="아래 이동">↓</button><button data-dir="right" aria-label="오른쪽 이동">→</button>
+    </div>
+  </main>
+  <div id="commandDeck" aria-label="생존 명령">
+    <aside class="minimap bezel">
+      <button type="button" class="map-heading" id="mapMode" aria-keyshortcuts="M" aria-controls="map" aria-pressed="false" title="M · 전체 지도 보기"><i data-icon="compass"></i>서리문 요새 <span>N ↑</span><b id="mapModeLabel">주변</b><kbd>M</kbd></button>
+      <div class="map-border"><canvas id="map" width="528" height="300" title="클릭 · 지도 전환　우클릭 · 이동" aria-label="북쪽이 위인 탐험 지도. 금색 마름모는 공사 현장, 빨간 화살표는 야수의 이동 방향입니다. 클릭하면 지도 범위가 바뀌고 우클릭하면 이동합니다."></canvas><span id="mapTip" hidden></span></div>
+      <div class="session"><span id="sessionLabel">싱글 플레이</span><span id="partyStatus">생존자 1 / 4</span></div>
+    </aside>
+    <section class="survivor bezel" aria-label="생존 상태">
+      <button type="button" class="portrait" id="appearanceButton" aria-label="캐릭터 외형 보기" aria-haspopup="dialog" aria-controls="gameDialog" title="외형 보기">
+        <span class="portrait-frame"><img alt="" src="../assets/ranger-7fc37a4536ba079c3612.png"></span>
+        <b id="portraitName">생존자</b><span class="portrait-loupe" aria-hidden="true">외형 보기</span>
+      </button>
+      <div class="status">
+        <div class="status-title"><span id="vitalTitle">내 생존 상태</span><small id="fatigueText"></small><i data-icon="snow"></i></div>
+        <div class="vital"><i data-icon="heart"></i><span>체력</span><div class="track red"><span id="hpBar"></span></div><b id="hpValue">100</b></div>
+        <div class="vital"><i data-icon="heat"></i><span>체온</span><div class="track gold"><span id="warmBar"></span></div><b id="warmValue">100</b></div>
+        <div class="vital"><i data-icon="food"></i><span>포만감</span><div class="track green"><span id="hungerBar"></span></div><b id="hungerValue">100</b></div>
+        <div class="loadout"><button id="wornWeapon" title="무기 교체" aria-controls="frostPack"><i data-icon="hand"></i><span id="weaponText">맨손</span></button><button id="wornArmor" title="방어구 교체" aria-controls="frostPack"><i data-icon="shield"></i><span id="armorText">미착용</span></button></div>
+      </div>
+      <div class="base-info"><i data-icon="house"></i>집 <b id="campValue">없음</b><i data-icon="fire"></i>불 <b id="fuelValue">없음</b><i data-icon="hammer"></i>작업대 <b id="benchValue">없음</b></div>
+    </section>
+    <section class="action-tray bezel" aria-label="행동 및 건설">
+      <div class="deck-switch" aria-label="메뉴 선택" role="group">
+        <button type="button" id="orderTab" aria-controls="orderList" aria-pressed="true">행동</button>
+        <button type="button" id="buildTab" aria-controls="buildList" aria-pressed="false">건설</button>
+      </div>
+      <div id="orderList" class="deck-row">
+      <button class="action order" data-action="interact" title="E · 줍기 · 길게 누르면 벌목과 채광은 맨손 4초, 도구 2초 · 낚시는 3초"><kbd>E</kbd><i data-icon="hand"></i><span id="gatherLabel">채집</span></button>
+      <button class="action order" data-action="repair" title="R · 수리 · 가까운 건물 수리 · 3초 · 건설 재료의 25%"><kbd>R</kbd><i data-icon="hammer"></i><span>수리</span></button>
+      <button class="action order" data-action="upgrade" title="U · 가까운 건물 살펴보기 · 원하는 건물을 직접 클릭해 강화" aria-controls="facilityPanel" aria-expanded="false"><kbd>U</kbd><i data-icon="up"></i><span>강화</span></button>
+      <button class="action order" data-action="door" title="G · 문 조작 · 가까운 출입문 열기 · 닫기"><kbd>G</kbd><i data-icon="lock"></i><span>문 조작</span></button>
+      <button class="action order" data-action="attack" title="SPACE · 공격 · 가까운 야수 공격 · 산토끼 사냥"><kbd>SPACE</kbd><i data-icon="claw"></i><span>공격</span></button>
+      <button class="action order" data-action="eat" title="C · 먹기 · 식량 1로 포만감 32 회복"><kbd>C</kbd><i data-icon="food"></i><span>먹기</span></button>
+      </div>
+      <div id="buildList" class="deck-row" hidden>
+      <button class="action craft" data-action="fire" title="F · 모닥불 · 체온 회복"><kbd>F</kbd><i data-model="fire"></i><span>모닥불</span><small></small></button>
+      <button class="action craft" data-action="camp" title="B · 집 · 공동의 거점"><kbd>B</kbd><i data-model="camp"></i><span>집</span><small></small></button>
+      <button class="action craft" data-action="wall" title="1 · 울타리 · 야수의 접근 지연"><kbd>1</kbd><i data-model="wall"></i><span>울타리</span><small></small></button>
+      <button class="action craft" data-action="bench" title="3 · 작업대 · 도구와 고급 장비 제작 · 강화 시 새 도구 내구도 증가"><kbd>3</kbd><i data-model="bench"></i><span>작업대</span><small></small></button>
+      <button class="action craft" data-action="store" title="4 · 창고 · 산토끼 사냥과 낚시 수확량 1~4개 증가"><kbd>4</kbd><i data-model="store"></i><span>창고</span><small></small></button>
+      <button class="action craft" data-action="fort" title="5 · 성벽 · 야수와 플레이어의 통행 차단"><kbd>5</kbd><i data-model="fort"></i><span>성벽</span><small></small></button>
+      <button class="action craft" data-action="gate" title="6 · 출입문 · 완공 후 G로 열기 · 닫기"><kbd>6</kbd><i data-model="gate"></i><span>출입문</span><small></small></button>
+      <button class="action craft" data-action="forge" title="7 · 용광로 · 일괄 제련과 철제 도구"><kbd>7</kbd><i data-model="forge"></i><span>용광로</span><small></small></button>
+      <button class="action craft" data-action="tower" title="8 · 화살탑 · 화살 소모 없이 자동 공격"><kbd>8</kbd><i data-model="tower"></i><span>화살탑</span><small></small></button>
+      </div>
+    </section>
+    <aside class="bag bezel" aria-label="가방 미리 보기">
+      <div class="bag-title">
+        <button type="button" id="bagWeight" aria-controls="frostPack" title="가방 열기">
+          <span class="bag-label">가방</span><b data-weight>0 / 32kg</b>
+          <span class="bag-meter" role="meter" aria-label="가방 무게" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0"><span></span></span>
+        </button>
+        <button type="button" id="bagMore" hidden></button>
+      </div>
+      <div class="bag-grid">
+        <button type="button" disabled aria-label="빈칸"></button>
+        <button type="button" disabled aria-label="빈칸"></button>
+        <button type="button" disabled aria-label="빈칸"></button>
+        <button type="button" disabled aria-label="빈칸"></button>
+        <button type="button" disabled aria-label="빈칸"></button>
+        <button type="button" disabled aria-label="빈칸"></button>
+      </div>
+    </aside>
+  </div>
+  <dialog id="gameDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-panel">
+      <div class="modal-head"><div class="section-kicker"><span class="amber-line"></span>FROSTBOUND</div><button class="icon-button" id="closeDialog" aria-label="닫기"><i data-icon="close"></i></button></div>
+      <h2 id="dialogTitle"></h2><div id="dialogBody"></div>
+      <figure id="appearancePanel" hidden>
+        <div id="outfitStage" hidden>
+          <canvas id="outfitView" aria-label="현재 장비를 착용한 생존자. 방향키로 회전하고 휠로 확대할 수 있습니다." tabindex="0"></canvas>
+          <div class="outfit-tools">
+            <button type="button" id="outfitRotate" aria-pressed="false">자동 회전</button>
+            <button type="button" id="outfitBack">반대쪽 보기</button>
+            <button type="button" id="outfitReset">시점 복원</button>
+          </div>
+          <span class="outfit-help">드래그로 회전 · 휠로 확대 · 우클릭 드래그로 이동</span>
+        </div>
+        <button type="button" id="outfitSwitch" hidden>초상화</button>
+        <button type="button" id="appearanceZoom" aria-label="얼굴 확대" aria-pressed="false">
+          <img id="faceDetail" src="../assets/face-a0dc2cab1e748825a281.jpg" hidden decoding="async" fetchpriority="low" width="1200" height="1200" alt="겨울 망토를 두른 설원 탐험가의 얼굴과 수염">
+          <span id="appearanceZoomLabel" aria-hidden="true">얼굴 확대</span>
+        </button>
+        <figcaption id="outfitCaption">기본 복장 <span aria-hidden="true">·</span> 맨손</figcaption>
+      </figure>
+    </div>
+  </dialog>
+  <script src="play-09322b77d78fc78b.js"></script>
+</body>
+</html>
